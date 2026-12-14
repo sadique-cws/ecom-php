@@ -16,11 +16,11 @@
         <div class="w-9/12">
             <div class="grid grid-cols-2 gap-10">
                 <div class="bg-rose-600 text-white px-3 py-2 rounded shadow">
-                    <h1 class="text-5xl font-semibold">50</h1>
+                    <h1 class="text-5xl font-semibold"><?php echo count_data($connect, 'category');?></h1>
                     <h2 class="text-3xl">Total Categories</h2>
                 </div>
                  <div class="bg-teal-600 text-white px-3 py-2 rounded shadow">
-                    <h1 class="text-5xl font-semibold">50</h1>
+                    <h1 class="text-5xl font-semibold"><?php echo count_data($connect, 'products');?></h1>
                     <h2 class="text-3xl">Total Products</h2>
                 </div>
             </div>

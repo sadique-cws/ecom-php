@@ -37,6 +37,12 @@
         return $data;
     }
 
+     function count_data($connect,$table){
+        $query = mysqli_query($connect, "select * from $table");
+        $count = mysqli_num_rows($query);
+        return $count;
+    }
+
 
 
     ?>
