@@ -1,5 +1,11 @@
 <?php include_once("../comman/dbConnect.php");?>
-<?php include_once("../comman/config.php");?>
+<?php include_once("../comman/config.php");
+session_start();
+
+if(!isset($_SESSION['email'])){
+    redirect("login.php");
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,9 +15,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body>
-<div class="flex flex-1 items-center justify-between bg-black text-white px-[10%] py-5">
-        <a href="" class="text-2xl font-semibold">Ecom - Admin Panel</a>
-    </div>
+<?php include_once "comman/adminheader.php";?>
+
     
     <div class="flex px-[10%] mt-5 gap-10">
         <div class="w-3/12"><?php include_once "comman/sidebar.php";?></div>

@@ -1,5 +1,12 @@
 <?php include_once("../comman/dbConnect.php");?>
-<?php include_once("../comman/config.php");?>
+<?php include_once("../comman/config.php");
+session_start();
+
+if(!isset($_SESSION['email'])){
+    redirect("login.php");
+}
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>

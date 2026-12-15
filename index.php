@@ -3,6 +3,11 @@
 ?>
 <?php 
     include_once("comman/config.php");
+
+    // $password = md5("12345");
+
+    // $insertdata = mysqli_query($connect, "insert into admin (email, password) value ('secure@gmail.com','$password')");
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -18,18 +23,30 @@
     <div class="flex w-full px-[10%] py-5">
         <div class="w-3/12">
             <div class="flex flex-col">
+            <a href="index.php" class="bg-slate-100 px-3 py-2 rounded hover:bg-sky-100 w-full">ALL category</a>
+
                 <?php 
                 $category= calling_data($connect, "category");
                 foreach($category as $cat){
                 ?>
-                <a href="" class="bg-slate-100 px-3 py-2 rounded hover:bg-sky-100 w-full"><?php echo $cat['cat_title'];?></a>
+                <a href="?category=<?php echo $cat['id'];?>" class="bg-slate-100 px-3 py-2 rounded hover:bg-sky-100 w-full"><?php echo $cat['cat_title'];?></a>
                 <?php } ?>
             </div>
         </div>
          <div class="w-9/12">
             <div class="grid grid-cols-4 gap-10 px-10">
                 <?php 
-                $callingProducts = calling_data($connect, "products JOIN category on products.category_id = category.id");
+                if(isset($_GET['find'])){
+                    $search = $_GET['search'];
+                    $callingProducts = calling_data($connect, "products JOIN category on products.category_id = category.id where title LIKE '%$search%'");
+                }
+                elseif(isset($_GET['category'])){
+                    $cat_id = $_GET['category'];
+                    $callingProducts = calling_data($connect, "products JOIN category on products.category_id = category.id where category_id='$cat_id'");
+                }
+                else{
+                    $callingProducts = calling_data($connect, "products JOIN category on products.category_id = category.id");
+                }
                 foreach($callingProducts as $pro){
                 ?>
                     <div class="bg-slate-100 border border-slate-300 rounded-lg relative">
